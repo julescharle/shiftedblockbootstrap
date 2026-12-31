@@ -4,7 +4,7 @@ library(parallel)
 library(sandwich)
 library(ggplot2)
 
-#function run used in report, needs cluster_runner from Simulation_function.R
+#function run used in report, needs cluster_runner from Simulationfunction.R
 
 n_sim <- 5000
 b_boot <- 500

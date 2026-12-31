@@ -140,17 +140,4 @@ test_lab <- c(smbb = "Shifted MBB",
               smbbraw = "Naive shifted MBB",
               mbb = "MBB")
 LAG_KEEP <- NULL
-saveRDS(runs, file = "pleasework" )
-f_dens <- function(run, test, dd, lag_keep = NULL, q, n_pts) {
-  nm   <- paste0(dd, "_", test)
-  lags <- vapply(run$results, `[[`, numeric(1), "lag")
-  if (is.null(lag_keep)) lag_keep <- as.numeric(names(which.max(table(lags))))
-  keep <- run$results[lags == lag_keep]
-  obs  <- vapply(keep, function(r) r[[nm]]$obs, numeric(1))
-  boot <- unlist(lapply(keep, function(r) r[[nm]]$boot))
-  hi   <- quantile(c(obs, boot), q)
-  d_b  <- density(boot, from = 0, to = hi, n = n_pts)
-  d_o  <- density(obs,  from = 0, to = hi, n = n_pts)
-  data.frame(F = c(d_b$x, d_o$x), dens = c(d_b$y, d_o$y),
-             statistic = rep(c("bootstrap", "observed"), each = n_pts),
-             direction = unname(dir_labs[dd]))
+saveRDS(runs, file = "runs" )
